@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Marketing Officer's Toolbox — with Dany AI</title>
-    
+
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
@@ -41,7 +41,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
@@ -52,7 +52,7 @@
 
         .header-pattern {
             background-color: #005030;
-            background-image: 
+            background-image:
                 radial-gradient(at 100% 0%, rgba(112, 168, 59, 0.25) 0px, transparent 50%),
                 radial-gradient(at 0% 100%, rgba(0, 56, 33, 0.8) 0px, transparent 50%),
                 linear-gradient(135deg, #005030 0%, #003821 100%);
@@ -70,8 +70,14 @@
         }
 
         @keyframes danyGlow {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(112, 168, 59, 0.7), 0 0 28px rgba(0, 80, 48, 0.7); }
-            50% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(112, 168, 59, 0), 0 0 42px rgba(245, 158, 11, 0.85); }
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(112, 168, 59, 0.7), 0 0 28px rgba(0, 80, 48, 0.7);
+            }
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 0 16px rgba(112, 168, 59, 0), 0 0 42px rgba(245, 158, 11, 0.85);
+            }
         }
         .dany-listening {
             animation: danyGlow 1.4s infinite ease-in-out;
@@ -102,7 +108,7 @@
     <!-- ==================== COMPACT EXECUTIVE HEADER ==================== -->
     <header class="header-pattern relative text-white pt-4 pb-8 px-4 sm:px-6 overflow-hidden shadow-md">
         <div class="geometric-overlay absolute inset-0 pointer-events-none"></div>
-        
+
         <div class="max-w-3xl mx-auto relative z-10">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-emerald-50">
@@ -112,7 +118,7 @@
 
                 <div class="flex items-center gap-2">
                     <span id="liveDateDisplay" class="hidden sm:inline text-[11px] text-emerald-100/90 font-medium"></span>
-                    <button id="shareHeaderBtn" onclick="copyDashboardUrl()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[11px] font-semibold text-white transition cursor-pointer tap-scale">
+                    <button id="shareHeaderBtn" type="button" onclick="copyDashboardUrl()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[11px] font-semibold text-white transition cursor-pointer tap-scale">
                         <svg class="w-3 h-3 text-cf-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
                         </svg>
@@ -135,7 +141,7 @@
 
         <!-- ==================== COMPACT TOOL CARDS GRID ==================== -->
         <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            
+
             <!-- CARD 1: Installment Calculator -->
             <article class="tool-card group bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#005030] shadow-soft hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-3.5 sm:p-4">
                 <div>
@@ -315,7 +321,7 @@
                 <span class="font-display font-bold text-xs text-slate-800">Call For Support - 0762525491</span>
             </div>
 
-            <button onclick="copyAllLinks()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-cf-forest border border-slate-200 hover:border-emerald-200 font-semibold text-xs py-2 px-3.5 rounded-lg transition cursor-pointer tap-scale">
+            <button type="button" onclick="copyAllLinks()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-cf-forest border border-slate-200 hover:border-emerald-200 font-semibold text-xs py-2 px-3.5 rounded-lg transition cursor-pointer tap-scale">
                 <svg class="w-3.5 h-3.5 text-cf-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
                 </svg>
@@ -325,8 +331,8 @@
     </footer>
 
     <!-- ==================== FLOATING "HEY DANY" BUTTON ==================== -->
-    <button id="danyFab" onclick="openDany()" aria-label="Ask Dany Voice Assistant"
-            class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-gradient-to-br from-[#005030] via-[#006B40] to-[#70A83B] text-white pl-4 pr-3.5 py-3 rounded-full shadow-2xl border-2 border-white/90 cursor-pointer tap-scale">
+    <button id="danyFab" type="button" onclick="openDany()" aria-label="Ask Dany Voice Assistant"
+            class="fixed bottom-16 right-5 z-40 flex items-center gap-2 bg-gradient-to-br from-[#005030] via-[#006B40] to-[#70A83B] text-white pl-4 pr-3.5 py-3 rounded-full shadow-2xl border-2 border-white/90 cursor-pointer tap-scale">
         <span class="w-2 h-2 rounded-full bg-cf-gold animate-pulse"></span>
         <span class="text-xs font-extrabold tracking-wide">Hey Dany</span>
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -337,7 +343,7 @@
     <!-- ==================== DANY SIRI-STYLE ASSISTANT MODAL ==================== -->
     <div id="danyModal" class="fixed inset-0 z-50 hidden flex flex-col justify-end sm:justify-center items-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-6">
         <div class="w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/70 overflow-hidden flex flex-col">
-            
+
             <div class="px-4 pt-4 pb-3 flex items-center justify-between border-b border-slate-100">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-cf-lime animate-pulse"></span>
@@ -345,12 +351,12 @@
                 </div>
 
                 <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-full">
-                    <button onclick="setDanyLang('si-LK')" id="langSiBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#005030] text-white transition cursor-pointer">සිංහල</button>
-                    <button onclick="setDanyLang('ta-IN')" id="langTaBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">தமிழ்</button>
-                    <button onclick="setDanyLang('en-LK')" id="langEnBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">EN</button>
+                    <button type="button" onclick="setDanyLang('si-LK')" id="langSiBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#005030] text-white transition cursor-pointer">සිංහල</button>
+                    <button type="button" onclick="setDanyLang('ta-IN')" id="langTaBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">தமிழ்</button>
+                    <button type="button" onclick="setDanyLang('en-LK')" id="langEnBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">EN</button>
                 </div>
 
-                <button onclick="closeDany()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+                <button type="button" onclick="closeDany()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer" aria-label="Close Dany">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -371,7 +377,7 @@
                 <div id="danyAnswerBox" class="hidden w-full bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left shadow-sm">
                     <div class="flex items-center justify-between mb-1.5">
                         <span id="danyBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#005030] text-white">Dany</span>
-                        <button onclick="speakLastAnswer()" class="text-[#005030] text-xs font-semibold flex items-center gap-1 cursor-pointer">
+                        <button type="button" onclick="speakLastAnswer()" class="text-[#005030] text-xs font-semibold flex items-center gap-1 cursor-pointer">
                             🔊 Replay
                         </button>
                     </div>
@@ -381,15 +387,15 @@
                 </div>
 
                 <div class="w-full mt-4 flex items-center gap-2">
-                    <input id="manualQueryInput" type="text" placeholder="Ask Dany: FD calculator, Fuel, QG Piaggio, Support..." 
+                    <input id="manualQueryInput" type="text" placeholder="Ask Dany: FD calculator, Fuel, QG Piaggio, Support..."
                            class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-[#005030]"
-                           onkeydown="if(event.key==='Enter') handleManualQuery()">
-                    <button onclick="handleManualQuery()" class="bg-[#005030] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer tap-scale">Ask</button>
+                           onkeydown="if (event.key === 'Enter') handleManualQuery();">
+                    <button type="button" onclick="handleManualQuery()" class="bg-[#005030] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer tap-scale">Ask</button>
                 </div>
             </div>
 
             <div class="pb-5 pt-1 flex flex-col items-center">
-                <button id="micTriggerBtn" onclick="toggleListening()" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#005030] to-[#70A83B] text-white flex items-center justify-center shadow-xl border-4 border-emerald-100 cursor-pointer tap-scale">
+                <button id="micTriggerBtn" type="button" onclick="toggleListening()" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#005030] to-[#70A83B] text-white flex items-center justify-center shadow-xl border-4 border-emerald-100 cursor-pointer tap-scale">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
                     </svg>
@@ -412,7 +418,7 @@
                         <span>Full Screen</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </a>
-                    <button onclick="closePreviewModal()" class="p-1.5 rounded-lg bg-black/20 hover:bg-black/35 text-white transition cursor-pointer" aria-label="Close modal">
+                    <button type="button" onclick="closePreviewModal()" class="p-1.5 rounded-lg bg-black/20 hover:bg-black/35 text-white transition cursor-pointer" aria-label="Close modal">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -527,7 +533,7 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
         function setDanyLang(lang) {
             currentLang = lang;
             const map = { 'si-LK': 'langSiBtn', 'ta-IN': 'langTaBtn', 'en-LK': 'langEnBtn' };
-            Object.values(map).forEach(id => {
+            Object.values(map).forEach((id) => {
                 const el = document.getElementById(id);
                 el.classList.remove('bg-[#005030]', 'text-white');
                 el.classList.add('text-slate-600');
@@ -551,7 +557,7 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
 
         function closeDany() {
             stopListening();
-            window.speechSynthesis.cancel();
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
             document.getElementById('danyModal').classList.add('hidden');
             document.body.style.overflow = '';
         }
@@ -566,7 +572,7 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
                 showToast('Voice input not supported here. Use the text box below.');
                 return;
             }
-            window.speechSynthesis.cancel();
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
 
             recognition = new SpeechRecognition();
             recognition.lang = currentLang;
@@ -584,7 +590,7 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
 
             recognition.onresult = (event) => {
                 let transcript = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
+                for (let i = event.resultIndex; i < event.results.length; i += 1) {
                     transcript += event.results[i][0].transcript;
                 }
                 document.getElementById('danyTranscript').textContent = `"${transcript}"`;
@@ -605,7 +611,9 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
 
         function stopListening() {
             isListening = false;
-            if (recognition) { try { recognition.stop(); } catch (_) {} }
+            if (recognition) {
+                try { recognition.stop(); } catch (_) {}
+            }
             document.getElementById('micTriggerBtn').classList.remove('dany-listening');
             document.getElementById('waveContainer').classList.add('hidden');
             document.getElementById('micStatusLabel').textContent = 'Tap to speak to Dany';
@@ -677,8 +685,9 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
                 lastSpokenText = 'සහාය සඳහා 076 252 5491 අංකයට අමතන්න.';
                 answerText.textContent = 'Call For Support: 0762525491';
                 answerSub.textContent = lastSpokenText;
-                actionRow.innerHTML = `<a href="tel:0762525491" class="bg-[#005030] text-white text-xs font-bold px-3 py-1.5 rounded-lg">📞 Call Now</a>`;
-                return speakLastAnswer();
+                actionRow.innerHTML = '<a href="tel:0762525491" class="bg-[#005030] text-white text-xs font-bold px-3 py-1.5 rounded-lg">📞 Call Now</a>';
+                speakLastAnswer();
+                return;
             }
 
             if (/whatsapp|share|copy|all links|ලින්ක්|වට්ස්ඇප්|ஷேர்|வாட்ஸ்அப்|லிங்க்/.test(cleanText)) {
@@ -687,20 +696,22 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
                 lastSpokenText = 'සියලුම ලින්ක් 5 වට්ස්ඇප් සඳහා කොපි කරන ලදී.';
                 answerText.textContent = lastSpokenText;
                 answerSub.textContent = 'Paste directly into WhatsApp.';
-                return speakLastAnswer();
+                speakLastAnswer();
+                return;
             }
 
-            const matchedTool = TOOLS_KB.find(t => t.keywords.test(cleanText));
+            const matchedTool = TOOLS_KB.find((t) => t.keywords.test(cleanText));
             if (matchedTool) {
                 badge.textContent = matchedTool.name;
                 lastSpokenText = matchedTool.replies[currentLang] || matchedTool.replies['en-LK'];
                 answerText.textContent = matchedTool.name;
                 answerSub.textContent = lastSpokenText;
                 actionRow.innerHTML = `
-                    <button onclick="closeDany(); openPreviewModal('${matchedTool.name}', '${matchedTool.url}', '${matchedTool.color}')" class="text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer" style="background:${matchedTool.color}">View Inside App</button>
+                    <button type="button" onclick="closeDany(); openPreviewModal('${matchedTool.name}', '${matchedTool.url}', '${matchedTool.color}')" class="text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer" style="background:${matchedTool.color}">View Inside App</button>
                     <a href="${matchedTool.url}" target="_blank" rel="noopener noreferrer" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg">Open Full Screen</a>
                 `;
-                return speakLastAnswer();
+                speakLastAnswer();
+                return;
             }
 
             badge.textContent = 'Dany';
@@ -720,6 +731,12 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
 
         document.addEventListener('DOMContentLoaded', () => {
             updateDateTimeAndGreeting();
+            const previewModal = document.getElementById('previewModal');
+            if (previewModal) {
+                previewModal.addEventListener('click', (e) => {
+                    if (e.target.id === 'previewModal') closePreviewModal();
+                });
+            }
         });
 
         function updateDateTimeAndGreeting() {
@@ -731,7 +748,9 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
             document.getElementById('liveGreeting').textContent = greeting;
 
             const dateEl = document.getElementById('liveDateDisplay');
-            if (dateEl) dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            }
         }
 
         function openPreviewModal(title, url, accentColor) {
@@ -761,13 +780,21 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') { closePreviewModal(); closeDany(); }
-        });
-        document.getElementById('previewModal').addEventListener('click', (e) => {
-            if (e.target.id === 'previewModal') closePreviewModal();
+            if (e.key === 'Escape') {
+                closePreviewModal();
+                closeDany();
+            }
         });
 
         function copyTextToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+                return;
+            }
+            fallbackCopy(text, successMsg);
+        }
+
+        function fallbackCopy(text, successMsg) {
             const textArea = document.createElement('textarea');
             textArea.value = text;
             textArea.style.position = 'fixed';
@@ -779,7 +806,7 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
             try {
                 document.execCommand('copy');
                 showToast(successMsg);
-            } catch {
+            } catch (_) {
                 showToast('Unable to copy automatically.');
             }
             document.body.removeChild(textArea);
