@@ -499,8 +499,9 @@ FORMULAS:
                 lastSpokenText = data.reply;
                 speakLastAnswer();
             } catch (_) {
-                badge.textContent = 'Offline Fallback';
+                badge.textContent = 'Dany AI (Offline)';
                 processDanyQuery(cleaned);
+                speakLastAnswer();
             }
         }
 
@@ -508,21 +509,76 @@ FORMULAS:
             const answerText = document.getElementById('danyAnswerText');
             const q = query.toLowerCase();
             const matches = findMatchingVehicles(query);
-            const matchedDesig = MO_FUEL_RULES_DB.designations.find(d => new RegExp(`\\b${d.code.toLowerCase()}\\b`).test(q));
+            const matchedDesig = MO_FUEL_RULES_DB.designations.find(d =>
+                new RegExp(`\\b${d.code.toLowerCase()}\\b`).test(q)
+            );
 
-            if (matches.length > 0) {
-                const m = matches[0];
-                answerText.textContent = `${m.brand} ${m.reg} (${m.yom}) — LTV ${m.ltv}, Eligible: LKR ${m.eligibleLkr.toLocaleString('en-US')}`;
-            } else if (q.includes('fuel') || matchedDesig) {
-                const d = matchedDesig || MO_FUEL_RULES_DB.designations[0];
-                answerText.textContent = `MO Fuel (${d.code}): Target LKR ${d.targetLkr.toLocaleString('en-US')}, Base ${d.baseLiters}L, Default Rate LKR ${MO_FUEL_RULES_DB.defaultFuelPriceLkr}/L (70% Biz / 30% Col).`;
-            } else if (q.includes('fd') || q.includes('deposit') || q.includes('wht')) {
-                answerText.textContent = `FD WHT: 10% (or 0%). Pre-mature rates: ${FD_RULES_DB.preMatureRates}.`;
-            } else if (q.includes('stamp') || q.includes('hp') || q.includes('rental')) {
-                answerText.textContent = `Stamp Duty: HP 1%, Leasing 2% of receivable, Auto Loan 0.1% of facility.`;
-            } else {
-                answerText.textContent = 'Offline mode: Support 0762525491 | Guidelines: https://lucent-lokum-763197.netlify.app/';
+            // 1. Professionals Campaign (Max amount, tenure, pre-termination)
+            if (q.includes('professional') || q.includes('doctor') || q.includes('engineer') || q.includes('accountant')) {
+                answerText.textContent =
+                    `Professionals Campaign:\n` +
+                    `• Max Financed Amount: Below Rs. 15 Mn\n` +
+                    `• Exposure: Max 60% (excl. capitalization)\n` +
+                    `• Tenure: 1–5 years (A, B & C categories)\n` +
+                    `• Pre-termination Fee: No pre-termination fee`;
             }
+            // 2. Three-Wheeler Valuation (e.g. ABW, Qute, TVS, Piaggio, Bajaj)
+            else if (matches.length > 0) {
+                const m = matches[0];
+                answerText.textContent =
+                    `${m.brand} ${m.reg} (${m.yom})\n` +
+                    `• Assessed Value: LKR ${m.assessedLkr.toLocaleString('en-US')}\n` +
+                    `• LTV: ${m.ltv}\n` +
+                    `• Eligible Lease: LKR ${m.eligibleLkr.toLocaleString('en-US')}`;
+            }
+            // 3. MO Fuel Calculator
+            else if (q.includes('fuel') || matchedDesig) {
+                const d = matchedDesig || MO_FUEL_RULES_DB.designations.find(x => x.code === 'MO');
+                answerText.textContent =
+                    `MO Fuel (${d.code}):\n` +
+                    `• Target: LKR ${d.targetLkr.toLocaleString('en-US')}\n` +
+                    `• Base Liters: ${d.baseLiters} L\n` +
+                    `• Default Fuel Rate: LKR ${MO_FUEL_RULES_DB.defaultFuelPriceLkr}/L\n` +
+                    `• Formula: 70% New Biz + 30% Collection (Min 50% ratio)`;
+            }
+            // 4. FD Calculator
+            else if (q.includes('fd') || q.includes('deposit') || q.includes('wht') || q.includes('interest')) {
+                answerText.textContent =
+                    `FD Calculator Rules:\n` +
+                    `• WHT: 10% (or 0% exempt)\n` +
+                    `• Tenure: 1–60 months (Maturity / Monthly)\n` +
+                    `• Pre-mature Rates: ${FD_RULES_DB.preMatureRates}`;
+            }
+            // 5. Stamp Duty / HP / Leasing / Auto Loan
+            else if (q.includes('stamp') || q.includes('hp') || q.includes('rental') || q.includes('bic')) {
+                answerText.textContent =
+                    `Stamp Duty & Rental Rules:\n` +
+                    `• Leasing: 2% of total receivable\n` +
+                    `• Hire Purchase (HP): 1% of total receivable\n` +
+                    `• Auto Loan: 0.1% of facility amount\n` +
+                    `• BIC: 0% / 1% / 2% or manual`;
+            }
+            // 6. Search all 20 Credit Guidelines
+            else {
+                const guideMatch = CREDIT_GUIDELINES_DB.find(g =>
+                    q.split(/\W+/).filter(w => w.length > 3).some(w =>
+                        `${g.product} ${g.target} ${g.vehicles} ${g.remarks}`.toLowerCase().includes(w)
+                    )
+                );
+                if (guideMatch) {
+                    answerText.textContent =
+                        `${guideMatch.product}:\n` +
+                        `• Exposure: ${guideMatch.exposure}\n` +
+                        `• Tenure: ${guideMatch.tenure}\n` +
+                        `• Stamp Duty: ${guideMatch.stamp}\n` +
+                        `• Remarks: ${guideMatch.remarks}`;
+                } else {
+                    answerText.textContent =
+                        `Support: 0762525491\n` +
+                        `Guidelines Portal: https://lucent-lokum-763197.netlify.app/`;
+                }
+            }
+
             lastSpokenText = answerText.textContent;
         }
 
