@@ -13,619 +13,280 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        cf: {
-                            forest: '#005030',
-                            forestDark: '#003821',
-                            forestLight: '#006B40',
-                            lime: '#70A83B',
-                            limeLight: '#ECFDF5',
-                            gold: '#F59E0B',
-                            amber: '#D97706',
-                            orange: '#EA580C',
-                            bg: '#F8FAFC',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(0, 80, 48, 0.06)',
-                        'card-hover': '0 12px 28px -4px rgba(0, 80, 48, 0.12)',
-                    }
-                }
-            }
-        };
-    </script>
-
     <style>
         body {
-            background-color: #F8FAFC;
-            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
         }
-
-        .header-pattern {
-            background-color: #005030;
-            background-image:
-                radial-gradient(at 100% 0%, rgba(112, 168, 59, 0.25) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(0, 56, 33, 0.8) 0px, transparent 50%),
-                linear-gradient(135deg, #005030 0%, #003821 100%);
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
-
-        .geometric-overlay {
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        .pulse-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
         }
-
-        .tap-scale {
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
-        }
-        .tap-scale:active {
-            transform: scale(0.96);
-        }
-
-        @keyframes danyGlow {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(112, 168, 59, 0.7), 0 0 28px rgba(0, 80, 48, 0.7);
-            }
-            50% {
-                transform: scale(1.08);
-                box-shadow: 0 0 0 16px rgba(112, 168, 59, 0), 0 0 42px rgba(245, 158, 11, 0.85);
-            }
-        }
-        .dany-listening {
-            animation: danyGlow 1.4s infinite ease-in-out;
-        }
-
-        @keyframes waveBar {
-            0%, 100% { height: 6px; }
-            50% { height: 26px; }
-        }
-        .wave-bar {
-            width: 4px;
-            border-radius: 9999px;
-            background: linear-gradient(to top, #70A83B, #F59E0B, #34D399);
-            animation: waveBar 0.75s infinite ease-in-out;
-        }
-        .wave-bar:nth-child(2) { animation-delay: 0.12s; }
-        .wave-bar:nth-child(3) { animation-delay: 0.24s; }
-        .wave-bar:nth-child(4) { animation-delay: 0.36s; }
-        .wave-bar:nth-child(5) { animation-delay: 0.18s; }
-
-        #toast {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col selection:bg-cf-lime selection:text-white">
+<body class="min-h-screen text-slate-800 flex flex-col">
 
-    <!-- ==================== COMPACT EXECUTIVE HEADER ==================== -->
-    <header class="header-pattern relative text-white pt-4 pb-8 px-4 sm:px-6 overflow-hidden shadow-md">
-        <div class="geometric-overlay absolute inset-0 pointer-events-none"></div>
-
-        <div class="max-w-3xl mx-auto relative z-10">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-emerald-50">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cf-lime animate-pulse"></span>
-                    <span>Field Sales Portal</span>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <span id="liveDateDisplay" class="hidden sm:inline text-[11px] text-emerald-100/90 font-medium"></span>
-                    <button id="shareHeaderBtn" type="button" onclick="copyDashboardUrl()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[11px] font-semibold text-white transition cursor-pointer tap-scale">
-                        <svg class="w-3 h-3 text-cf-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-                        </svg>
-                        <span>Share</span>
-                    </button>
-                </div>
-            </div>
-
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <div>
-                <p id="liveGreeting" class="text-emerald-200 text-[11px] font-medium">Welcome back, Officer</p>
-                <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
-                    Marketing Officer's Toolbox
-                </h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Marketing Officer's Toolbox</h1>
+                <p class="text-emerald-200 text-xs sm:text-sm">Central Finance PLC — Field Operations & Calculators</p>
             </div>
+            <span class="hidden sm:inline-block bg-emerald-800 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-700">
+                Dany AI Enabled
+            </span>
         </div>
     </header>
 
-    <!-- ==================== COMPACT MAIN CONTENT AREA ==================== -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 sm:px-6 -mt-4 relative z-20 pb-24 space-y-3">
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
 
-        <!-- ==================== COMPACT TOOL CARDS GRID ==================== -->
-        <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Tools Grid -->
+        <section aria-label="Calculators and Tools" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-            <!-- CARD 1: Installment Calculator -->
-            <article class="tool-card group bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#005030] shadow-soft hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-3.5 sm:p-4">
+            <!-- Installment Calculator -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-[#005030]/10 text-[#005030] flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-[#005030] transition-colors truncate">
-                                Installment Calculator
-                            </h3>
-                        </div>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#005030]/10 text-[#005030] shrink-0">
-                            Auto &amp; Lease
-                        </span>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-bold text-slate-900">Installment Calculator</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Auto & Lease</span>
                     </div>
-                    <p class="text-slate-600 text-xs leading-relaxed mb-3">
-                        Monthly lease &amp; auto loan rentals, stamp duty, and schedules.
-                    </p>
+                    <p class="text-sm text-slate-600 mb-4">Monthly lease & auto loan rentals, stamp duty, and payment schedules.</p>
                 </div>
-
-                <div class="flex items-center gap-2">
-                    <a href="https://frabjous-kashata-5525a1.netlify.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#005030] hover:bg-[#003821] text-white font-semibold text-xs py-2.5 px-3 rounded-lg shadow-sm transition tap-scale">
-                        <span>Open Tool</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="openPreviewModal('Installment Calculator', 'https://frabjous-kashata-5525a1.netlify.app', '#005030')" class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-200/80 transition cursor-pointer tap-scale">
-                        <svg class="w-3.5 h-3.5 text-[#005030]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        <span>View</span>
-                    </button>
+                <div class="flex gap-2">
+                    <a href="https://frabjous-kashata-5525a1.netlify.app" target="_blank" rel="noopener" class="flex-1 text-center bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">Open Tool</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- CARD 2: TW Lease Calculator -->
-            <article class="tool-card group bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#70A83B] shadow-soft hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-3.5 sm:p-4">
+            <!-- TW Lease Calculator -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-[#70A83B]/15 text-[#528226] flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            </div>
-                            <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-[#528226] transition-colors truncate">
-                                TW Lease Calculator
-                            </h3>
-                        </div>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#70A83B]/15 text-[#49751F] shrink-0">
-                            3-Wheeler
-                        </span>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-bold text-slate-900">TW Lease Calculator</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 px-2.5 py-0.5 rounded-full">3-Wheeler</span>
                     </div>
-                    <p class="text-slate-600 text-xs leading-relaxed mb-3">
-                        Instant rental and down-payment calculations for three-wheeler leasing.
-                    </p>
+                    <p class="text-sm text-slate-600 mb-4">Instant rental and down-payment calculations for three-wheeler leasing.</p>
                 </div>
-
-                <div class="flex items-center gap-2">
-                    <a href="https://animated-cendol-d574b5.netlify.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#70A83B] hover:bg-[#5E912E] text-white font-semibold text-xs py-2.5 px-3 rounded-lg shadow-sm transition tap-scale">
-                        <span>Open Tool</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="openPreviewModal('TW Lease Calculator', 'https://animated-cendol-d574b5.netlify.app', '#70A83B')" class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-200/80 transition cursor-pointer tap-scale">
-                        <svg class="w-3.5 h-3.5 text-[#528226]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        <span>View</span>
-                    </button>
+                <div class="flex gap-2">
+                    <a href="https://animated-cendol-d574b5.netlify.app" target="_blank" rel="noopener" class="flex-1 text-center bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">Open Tool</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- CARD 3: FD Calculator -->
-            <article class="tool-card group bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#D97706] shadow-soft hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-3.5 sm:p-4">
+            <!-- FD Calculator -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-[#F59E0B]/15 text-[#B45309] flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-[#B45309] transition-colors truncate">
-                                FD Calculator
-                            </h3>
-                        </div>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F59E0B]/15 text-[#B45309] shrink-0">
-                            Deposits
-                        </span>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-bold text-slate-900">FD Calculator</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Deposits</span>
                     </div>
-                    <p class="text-slate-600 text-xs leading-relaxed mb-3">
-                        Maturity values, monthly interest payouts, and WHT rates for Fixed Deposits.
-                    </p>
+                    <p class="text-sm text-slate-600 mb-4">Maturity values, monthly interest payouts, and WHT rates for Fixed Deposits.</p>
                 </div>
-
-                <div class="flex items-center gap-2">
-                    <a href="https://deluxe-zabaione-3295f2.netlify.app/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-xs py-2.5 px-3 rounded-lg shadow-sm transition tap-scale">
-                        <span>Open Tool</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="openPreviewModal('FD Calculator', 'https://deluxe-zabaione-3295f2.netlify.app/', '#D97706')" class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-200/80 transition cursor-pointer tap-scale">
-                        <svg class="w-3.5 h-3.5 text-[#B45309]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        <span>View</span>
-                    </button>
+                <div class="flex gap-2">
+                    <a href="https://deluxe-zabaione-3295f2.netlify.app/" target="_blank" rel="noopener" class="flex-1 text-center bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">Open Tool</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- CARD 4: MO Fuel Calculator -->
-            <article class="tool-card group bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#EA580C] shadow-soft hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-3.5 sm:p-4">
+            <!-- MO Fuel Calculator -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-[#EA580C]/10 text-[#EA580C] flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            </div>
-                            <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-[#EA580C] transition-colors truncate">
-                                MO Fuel Calculator
-                            </h3>
-                        </div>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EA580C]/10 text-[#C2410C] shrink-0">
-                            Fuel Claim
-                        </span>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-bold text-slate-900">MO Fuel Calculator</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">Fuel Claim</span>
                     </div>
-                    <p class="text-slate-600 text-xs leading-relaxed mb-3">
-                        Track monthly mileage, fuel entitlement, and allowance claims.
-                    </p>
+                    <p class="text-sm text-slate-600 mb-4">Track monthly mileage, fuel entitlement, and allowance claims.</p>
                 </div>
-
-                <div class="flex items-center gap-2">
-                    <a href="https://sensational-gumption-b755bc.netlify.app" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs py-2.5 px-3 rounded-lg shadow-sm transition tap-scale">
-                        <span>Open Tool</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="openPreviewModal('MO Fuel Calculator', 'https://sensational-gumption-b755bc.netlify.app', '#EA580C')" class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-200/80 transition cursor-pointer tap-scale">
-                        <svg class="w-3.5 h-3.5 text-[#EA580C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        <span>View</span>
-                    </button>
+                <div class="flex gap-2">
+                    <a href="https://sensational-gumption-b755bc.netlify.app" target="_blank" rel="noopener" class="flex-1 text-center bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">Open Tool</a>
                 </div>
-            </article>
+            </div>
 
-        </div>
+        </section>
 
-        <!-- ==================== PRODUCT GUIDELINES SECTION ==================== -->
-        <section aria-label="Product Guidelines" class="bg-white rounded-xl border border-slate-200/90 border-l-4 border-l-[#006B40] shadow-soft hover:shadow-card-hover transition-all duration-200 p-3.5 sm:p-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2.5 mb-1">
-                        <div class="w-9 h-9 rounded-xl bg-[#006B40]/10 text-[#006B40] flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        </div>
-                        <h2 class="font-display text-base font-bold text-slate-900 truncate">
-                            Product Guidelines
-                        </h2>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#006B40]/10 text-[#005030] shrink-0">
-                            Reference
-                        </span>
+        <!-- Product Guidelines Section (Dany AI also reads everything inside here automatically!) -->
+        <section aria-label="Product Guidelines" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-lg font-bold text-slate-900">Product Guidelines</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">Reference</span>
                     </div>
-                    <p class="text-slate-600 text-xs leading-relaxed">
-                        Product eligibility rules, scheme terms, and field reference guidelines.
-                    </p>
+                    <p class="text-sm text-slate-600 mt-0.5">Product eligibility rules, scheme terms, promotions, and field reference guidelines.</p>
                 </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                    <a href="https://lucent-lokum-763197.netlify.app/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-[#006B40] hover:bg-[#005030] text-white font-semibold text-xs py-2.5 px-3.5 rounded-lg shadow-sm transition tap-scale">
-                        <span>Open Guidelines</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="openPreviewModal('Product Guidelines', 'https://lucent-lokum-763197.netlify.app/', '#006B40')" class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-200/80 transition cursor-pointer tap-scale">
-                        <svg class="w-3.5 h-3.5 text-[#006B40]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        <span>View</span>
-                    </button>
-                </div>
+                <a href="https://lucent-lokum-763197.netlify.app/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition whitespace-nowrap">
+                    Open Guidelines
+                </a>
+            </div>
+            <div class="text-xs text-slate-500 border-t border-slate-100 pt-3">
+                Support Hotline: <strong class="text-slate-700">0762525491</strong> | Use the <strong>Hey Dany</strong> button below to ask any question in Sinhala, Tamil, or English.
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== COMPACT FOOTER ==================== -->
-    <footer class="bg-white border-t border-slate-200/80 py-3.5 px-4 sm:px-6 mt-auto">
-        <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-sm bg-cf-forest"></span>
-                <span class="font-display font-bold text-xs text-slate-800">Call For Support - 0762525491</span>
-            </div>
-
-            <button type="button" onclick="copyAllLinks()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-cf-forest border border-slate-200 hover:border-emerald-200 font-semibold text-xs py-2 px-3.5 rounded-lg transition cursor-pointer tap-scale">
-                <svg class="w-3.5 h-3.5 text-cf-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                </svg>
-                <span>Copy All Links for WhatsApp</span>
-            </button>
-        </div>
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 py-6">
+        Marketing Officer's Toolbox &bull; Powered by Dany AI
     </footer>
 
     <!-- ==================== FLOATING "HEY DANY" BUTTON ==================== -->
-    <button id="danyFab" type="button" onclick="openDany()" aria-label="Ask Dany Voice Assistant"
-            class="fixed bottom-16 right-5 z-40 flex items-center gap-2 bg-gradient-to-br from-[#005030] via-[#006B40] to-[#70A83B] text-white pl-4 pr-3.5 py-3 rounded-full shadow-2xl border-2 border-white/90 cursor-pointer tap-scale">
-        <span class="w-2 h-2 rounded-full bg-cf-gold animate-pulse"></span>
-        <span class="text-xs font-extrabold tracking-wide">Hey Dany</span>
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+    <button id="danyFab" onclick="openDanyModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-3.5 rounded-full shadow-xl border-2 border-emerald-400 transition transform hover:scale-105">
+        <span class="text-sm tracking-wide">Hey Dany</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/>
         </svg>
     </button>
 
-    <!-- ==================== DANY SIRI-STYLE ASSISTANT MODAL ==================== -->
-    <div id="danyModal" class="fixed inset-0 z-50 hidden flex flex-col justify-end sm:justify-center items-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-6">
-        <div class="w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/70 overflow-hidden flex flex-col">
+    <!-- ==================== DANY AI MODAL ==================== -->
+    <div id="danyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
 
-            <div class="px-4 pt-4 pb-3 flex items-center justify-between border-b border-slate-100">
+            <!-- Modal Header -->
+            <div class="bg-emerald-900 text-white px-5 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cf-lime animate-pulse"></span>
-                    <span class="font-display font-extrabold text-sm text-[#005030]">Dany</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="font-bold text-sm">Dany AI</span>
                 </div>
-
-                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-full">
-                    <button type="button" onclick="setDanyLang('si-LK')" id="langSiBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#005030] text-white transition cursor-pointer">සිංහල</button>
-                    <button type="button" onclick="setDanyLang('ta-IN')" id="langTaBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">தமிழ்</button>
-                    <button type="button" onclick="setDanyLang('en-LK')" id="langEnBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 transition cursor-pointer">EN</button>
+                <!-- Language Switcher -->
+                <div class="flex items-center bg-emerald-950/60 rounded-full p-0.5 text-xs font-semibold">
+                    <button id="langSi" onclick="setDanyLang('si-LK')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white transition">සිංහල</button>
+                    <button id="langTa" onclick="setDanyLang('ta-IN')" class="px-2.5 py-1 rounded-full text-emerald-200 hover:text-white transition">தமிழ்</button>
+                    <button id="langEn" onclick="setDanyLang('en-US')" class="px-2.5 py-1 rounded-full text-emerald-200 hover:text-white transition">EN</button>
                 </div>
-
-                <button type="button" onclick="closeDany()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer" aria-label="Close Dany">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+                <button onclick="closeDanyModal()" class="text-emerald-200 hover:text-white text-xl leading-none font-bold px-1">&times;</button>
             </div>
 
-            <div class="p-5 flex flex-col items-center text-center min-h-[240px] justify-center">
-                <div id="waveContainer" class="hidden flex items-center justify-center gap-1.5 h-8 mb-3">
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                </div>
-
-                <p id="danyTranscript" class="text-xs sm:text-sm font-medium text-slate-500 mb-3 min-h-[20px]">
-                    "Hey Dany" කියා සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවෙන් ඕනෑම ප්‍රශ්නයක් අසන්න.
+            <!-- Modal Body -->
+            <div class="p-5 flex-1 overflow-y-auto space-y-4">
+                <p id="danyPromptHint" class="text-xs text-slate-500 text-center">
+                    "Hey Dany" කියා සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවෙන් ඕනෑම ප්‍රශ්නයක් අහන්න.
                 </p>
 
-                <div id="danyAnswerBox" class="hidden w-full bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left shadow-sm">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span id="danyBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#005030] text-white">Dany</span>
-                        <button type="button" onclick="speakLastAnswer()" class="text-[#005030] text-xs font-semibold flex items-center gap-1 cursor-pointer">
-                            🔊 Replay
+                <!-- Text Input Row -->
+                <form onsubmit="handleTextAsk(event)" class="flex items-center gap-2">
+                    <input id="danyInput" type="text" placeholder="Ask Dany: FD calculator, Fuel, QG Piaggio, Support..." class="flex-1 text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">Ask</button>
+                </form>
+
+                <!-- Answer Box -->
+                <div id="danyAnswerBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span id="danyBadge" class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Dany AI</span>
+                        <button onclick="speakLastAnswer()" class="text-xs text-emerald-700 hover:underline font-semibold flex items-center gap-1">
+                            🔊 Replay Voice
                         </button>
                     </div>
-                    <p id="danyAnswerText" class="text-sm font-bold text-slate-900 leading-relaxed"></p>
-                    <p id="danyAnswerSub" class="text-xs text-slate-600 mt-1"></p>
-                    <div id="danyActionRow" class="mt-3 flex flex-wrap gap-2"></div>
+                    <p id="danyAnswerText" class="text-sm text-slate-800 whitespace-pre-line leading-relaxed"></p>
+                    <p id="danyAnswerSub" class="text-xs text-slate-500"></p>
+                    <div id="danyActionRow" class="flex flex-wrap gap-2 pt-1"></div>
                 </div>
 
-                <div class="w-full mt-4 flex items-center gap-2">
-                    <input id="manualQueryInput" type="text" placeholder="Ask Dany: FD calculator, Fuel, QG Piaggio, Support..."
-                           class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-[#005030]"
-                           onkeydown="if (event.key === 'Enter') handleManualQuery();">
-                    <button type="button" onclick="handleManualQuery()" class="bg-[#005030] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer tap-scale">Ask</button>
-                </div>
-            </div>
-
-            <div class="pb-5 pt-1 flex flex-col items-center">
-                <button id="micTriggerBtn" type="button" onclick="toggleListening()" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#005030] to-[#70A83B] text-white flex items-center justify-center shadow-xl border-4 border-emerald-100 cursor-pointer tap-scale">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                    </svg>
-                </button>
-                <span id="micStatusLabel" class="text-[11px] font-semibold text-slate-500 mt-2">Tap to speak to Dany</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== IN-APP PREVIEW MODAL ==================== -->
-    <div id="previewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/75 backdrop-blur-sm p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="bg-white w-full max-w-4xl h-[90vh] sm:h-[86vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
-            <div id="modalHeaderBar" class="px-4 py-3 bg-cf-forest text-white flex items-center justify-between gap-3 shrink-0">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse shrink-0"></span>
-                    <h3 id="modalTitle" class="font-display font-bold text-sm sm:text-base truncate">Calculator Preview</h3>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                        <span>Full Screen</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                    </a>
-                    <button type="button" onclick="closePreviewModal()" class="p-1.5 rounded-lg bg-black/20 hover:bg-black/35 text-white transition cursor-pointer" aria-label="Close modal">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <!-- Mic Button -->
+                <div class="flex flex-col items-center pt-2">
+                    <button id="danyMicBtn" onclick="toggleVoiceInput()" class="w-16 h-16 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/>
+                        </svg>
                     </button>
+                    <span id="danyMicStatus" class="text-xs text-slate-500 mt-2">Tap to speak to Dany</span>
                 </div>
             </div>
-            <div id="iframeLoader" class="flex-1 flex flex-col items-center justify-center bg-slate-50 text-slate-500 p-6">
-                <div class="w-10 h-10 border-4 border-slate-200 border-t-cf-forest rounded-full animate-spin mb-3"></div>
-                <p class="text-sm font-medium text-slate-700">Loading preview...</p>
-            </div>
-            <iframe id="previewIframe" src="" class="hidden w-full flex-1 border-0 bg-white" title="Resource Preview" onload="onIframeLoad()"></iframe>
         </div>
     </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-[90vw]">
-        <svg class="w-4 h-4 text-cf-lime shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-        <span id="toastMessage">Copied to clipboard!</span>
-    </div>
-
-    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <!-- ==================== SCRIPT SECTION ==================== -->
     <script>
-        const TOOLS_KB = [
-            {
-                id: 'installment',
-                name: 'Installment Calculator',
-                url: 'https://frabjous-kashata-5525a1.netlify.app',
-                color: '#005030',
-                keywords: /installment|rental|auto loan|stamp duty|schedule|වාරික|ලීසිං ගාස්තු|கিস্ত|தவணை|வட்டி/,
-                replies: {
-                    'si-LK': 'Installment Calculator එක මගින් මාසික ලීසිං සහ ඔටෝ ලෝන් වාරික, මුද්දර ගාස්තු සහ ගෙවීම් සැලසුම් බලාගත හැක.',
-                    'ta-IN': 'Installment Calculator மூலம் மாதாந்திர லீசிங் தவணை, ஸ்டாம்ப் கட்டணம் மற்றும் அட்டவணையைப் பார்க்கலாம்.',
-                    'en-LK': 'The Installment Calculator gives you monthly lease and auto loan rentals, stamp duty, and payment schedules.'
-                }
-            },
-            {
-                id: 'tw_lease',
-                name: 'TW Lease Calculator',
-                url: 'https://animated-cendol-d574b5.netlify.app',
-                color: '#70A83B',
-                keywords: /tw lease|three wheel calculator|three wheeler calc|ත්‍රීවීල් කැල්|ත්‍රීවීල් වාරික|டூ வீலர்|ஆட்டோ லீஸ்|down payment/,
-                replies: {
-                    'si-LK': 'TW Lease Calculator එකෙන් ත්‍රීවීල් ලීසිං සඳහා මූලික ගෙවීම සහ මාසික වාරික ක්ෂණිකව ගණනය කළ හැක.',
-                    'ta-IN': 'TW Lease Calculator மூலம் ஆட்டோ லீசிங் முன்பணம் மற்றும் மாதாந்திர தவணையை உடனடியாகக் கணக்கிடலாம்.',
-                    'en-LK': 'The TW Lease Calculator provides instant rental and down-payment calculations for three-wheeler leasing.'
-                }
-            },
-            {
-                id: 'fd',
-                name: 'FD Calculator',
-                url: 'https://deluxe-zabaione-3295f2.netlify.app/',
-                color: '#D97706',
-                keywords: /fd|fixed deposit|deposit|maturity|wht|interest|ස්ථාවර තැන්පතු|තැන්පතු|පොලී|வைப்பு|பிக்ஸ்ட்/,
-                replies: {
-                    'si-LK': 'FD Calculator එක මගින් ස්ථාවර තැන්පතු කල්පිරීමේ වටිනාකම, මාසික පොලී ගෙවීම් සහ WHT බදු අනුපාත බලාගත හැක.',
-                    'ta-IN': 'FD Calculator மூலம் நிலையான வைப்பு முதிர்வுத் தொகை, மாதாந்திர வட்டி மற்றும் WHT விகிதங்களைப் பார்க்கலாம்.',
-                    'en-LK': 'The FD Calculator shows maturity values, monthly interest payouts, and WHT rates for Fixed Deposits.'
-                }
-            },
-            {
-                id: 'fuel',
-                name: 'MO Fuel Calculator',
-                url: 'https://sensational-gumption-b755bc.netlify.app',
-                color: '#EA580C',
-                keywords: /fuel|mileage|allowance|claim|පෙට්‍රල්|ඉන්ධන|මයිලේජ්|பெட்ரோல்|எரிபொருள்|மைலேஜ்/,
-                replies: {
-                    'si-LK': 'MO Fuel Calculator එකෙන් මාසික ධාවන දුර, ඉන්ධන හිමිකම් සහ දීමනා හිමිකම් ගණනය කළ හැක.',
-                    'ta-IN': 'MO Fuel Calculator மூலம் மாதாந்திர மைலேஜ் மற்றும் எரிபொருள் கொடுப்பனவுக் கோரிக்கைகளைக் கணக்கிடலாம்.',
-                    'en-LK': 'The MO Fuel Calculator helps you track monthly mileage, fuel entitlement, and allowance claims.'
-                }
-            },
-            {
-                id: 'guidelines',
-                name: 'Product Guidelines',
-                url: 'https://lucent-lokum-763197.netlify.app/',
-                color: '#006B40',
-                keywords: /guideline|rule|eligibility|scheme|term|reference|නීති|මාර්ගෝපදේශ|සුදුසුකම්|வழிகாட்டுதல்|விதிமுறை/,
-                replies: {
-                    'si-LK': 'Product Guidelines මගින් නිෂ්පාදන සුදුසුකම් නීති, ණය යෝජනා ක්‍රම කොන්දේසි සහ ක්ෂේත්‍ර මාර්ගෝපදේශ ලබාගත හැක.',
-                    'ta-IN': 'Product Guidelines மூலம் தகுதி விதிகள், திட்ட விதிமுறைகள் மற்றும் கள வழிகாட்டுதல்களைப் பார்க்கலாம்.',
-                    'en-LK': 'Product Guidelines contains eligibility rules, scheme terms, and field reference guidelines.'
-                }
-            }
-        ];
-
+        // 1. VEHICLE DATABASE — ඔබේ පරණ index.html එකේ තියෙන සම්පූර්ණ VEHICLE_DB list එක මෙතනට paste කරන්න
         const VEHICLE_DB = [
-            { prefixes: ['QG', 'QH', 'QF'], model: 'Piaggio Ape', marketValue: 1350000, maxLtv: 0.70 },
-            { prefixes: ['ABK', 'ABL', 'ABM', 'ABB', 'ABC'], model: 'Piaggio Ape', marketValue: 1050000, maxLtv: 0.70 },
-            { prefixes: ['QS', 'QT', 'QU', 'QV'], model: 'Piaggio Ape', marketValue: 1550000, maxLtv: 0.70 },
-            { prefixes: ['QG', 'QH', 'QF'], model: 'Bajaj RE', marketValue: 1650000, maxLtv: 0.70 },
-            { prefixes: ['ABK', 'ABL', 'ABM', 'ABN'], model: 'Bajaj RE', marketValue: 1450000, maxLtv: 0.70 },
-            { prefixes: ['BJA', 'BJB', 'BJ'], model: 'Bajaj RE', marketValue: 1850000, maxLtv: 0.70 },
-            { prefixes: ['QTE', 'QUTE'], model: 'Bajaj Qute', marketValue: 2100000, maxLtv: 0.70 },
+            // Example entries (replace or expand with your full list):
+            { prefix: "QG", brand: "Piaggio", model: "Ape Three-Wheeler", marketValue: 1150000, maxLtv: 0.70 },
+            { prefix: "ABH", brand: "Bajaj", model: "RE 4-Stroke", marketValue: 1350000, maxLtv: 0.70 }
         ];
 
-        const DANY_KNOWLEDGE_BASE = `
-Tools:
-- Installment Calculator: https://frabjous-kashata-5525a1.netlify.app (monthly lease/auto loan rentals, stamp duty, schedules)
-- TW Lease Calculator: https://animated-cendol-d574b5.netlify.app (3-wheeler rental & down payment)
-- FD Calculator: https://deluxe-zabaione-3295f2.netlify.app/ (maturity, monthly interest, WHT)
-- MO Fuel Calculator: https://sensational-gumption-b755bc.netlify.app (mileage, entitlement, claims)
-- Product Guidelines: https://lucent-lokum-763197.netlify.app/ (eligibility, scheme terms)
-Support: 0762525491
-Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_DB)}
+        // 2. PRODUCT GUIDELINES & TOOL URLS — ඔබේ සියලුම නීති රීති, Promotions මෙතනට දාන්න
+        const PRODUCT_GUIDELINES_TEXT = `
+- Support Number: 0762525491
+- Installment Calculator: https://frabjous-kashata-5525a1.netlify.app (Monthly lease & auto loan rentals, stamp duty, payment schedules)
+- TW Lease Calculator: https://animated-cendol-d574b5.netlify.app (Three-wheeler instant rental & down-payment calculator)
+- FD Calculator: https://deluxe-zabaione-3295f2.netlify.app/ (Fixed Deposit maturity values, monthly interest payouts, WHT rates)
+- MO Fuel Calculator: https://sensational-gumption-b755bc.netlify.app (Monthly mileage, fuel entitlement, allowance claims)
+- Product Guidelines Portal: https://lucent-lokum-763197.netlify.app/ (Full eligibility rules, scheme terms, promotions)
+
+[PASTE ANY EXTRA GUIDELINES / PROMOTIONS / FUEL RULES BELOW]
 `.trim();
 
-        const danyHistory = [];
+        // State Variables
         let currentLang = 'si-LK';
+        let danyHistory = [];
+        let lastSpokenText = '';
         let recognition = null;
         let isListening = false;
-        let lastSpokenText = '';
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        // Gather ALL live data from the page + VEHICLE_DB
+        function getLatestKnowledgeBase() {
+            const guidelinesSection = document.querySelector('section[aria-label="Product Guidelines"]');
+            const pageGuidelinesText = guidelinesSection ? guidelinesSection.innerText : '';
+
+            return `
+MARKETING OFFICER'S TOOLBOX — LIVE KNOWLEDGE BASE:
+
+1. TOOLS & PRODUCT GUIDELINES:
+${PRODUCT_GUIDELINES_TEXT}
+
+2. ON-PAGE GUIDELINES SUMMARY:
+${pageGuidelinesText}
+
+3. THREE-WHEELER VALUATION & LTV DATABASE:
+${JSON.stringify(VEHICLE_DB)}
+Note: Eligible Limit = marketValue * maxLtv.
+`.trim();
+        }
+
+        // Modal Controls
+        function openDanyModal() {
+            document.getElementById('danyModal').classList.remove('hidden');
+        }
+        function closeDanyModal() {
+            stopVoiceInput();
+            document.getElementById('danyModal').classList.add('hidden');
+        }
 
         function setDanyLang(lang) {
             currentLang = lang;
-            const map = { 'si-LK': 'langSiBtn', 'ta-IN': 'langTaBtn', 'en-LK': 'langEnBtn' };
-            Object.values(map).forEach((id) => {
+            const buttons = { 'si-LK': 'langSi', 'ta-IN': 'langTa', 'en-US': 'langEn' };
+            Object.entries(buttons).forEach(([key, id]) => {
                 const el = document.getElementById(id);
-                el.classList.remove('bg-[#005030]', 'text-white');
-                el.classList.add('text-slate-600');
+                if (key === lang) {
+                    el.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white transition';
+                } else {
+                    el.className = 'px-2.5 py-1 rounded-full text-emerald-200 hover:text-white transition';
+                }
             });
-            const active = document.getElementById(map[lang]);
-            active.classList.add('bg-[#005030]', 'text-white');
-            active.classList.remove('text-slate-600');
-
-            const hints = {
-                'si-LK': 'උදා: "Hey Dany, FD calculator eka open karanna" හෝ "QG Piaggio kiyak denna puluwanda?"',
-                'ta-IN': 'எ.கா: "Hey Dany, FD calculator திறக்கவும்" அல்லது "QG Piaggio எவ்வளவு?"',
-                'en-LK': 'Ex: "Hey Dany, open Fuel Calculator" or "Support number?"'
-            };
-            document.getElementById('danyTranscript').textContent = hints[lang];
+            const hint = document.getElementById('danyPromptHint');
+            if (lang === 'si-LK') hint.textContent = '"Hey Dany" කියා සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවෙන් ඕනෑම ප්‍රශ්නයක් අහන්න.';
+            else if (lang === 'ta-IN') hint.textContent = '"Hey Dany" என்று தமிழ், சிங்களம் அல்லது ஆங்கிலத்தில் கேட்கலாம்.';
+            else hint.textContent = 'Ask Dany anything in English, Sinhala, or Tamil.';
         }
 
-        function openDany() {
-            document.getElementById('danyModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+        function handleTextAsk(e) {
+            e.preventDefault();
+            const input = document.getElementById('danyInput');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            askDanyGemini(text);
         }
 
-        function closeDany() {
-            stopListening();
-            if (window.speechSynthesis) window.speechSynthesis.cancel();
-            document.getElementById('danyModal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function toggleListening() {
-            if (isListening) stopListening();
-            else startListening();
-        }
-
-        function startListening() {
-            if (!SpeechRecognition) {
-                showToast('Voice input not supported here. Use the text box below.');
-                return;
-            }
-            if (window.speechSynthesis) window.speechSynthesis.cancel();
-
-            recognition = new SpeechRecognition();
-            recognition.lang = currentLang;
-            recognition.interimResults = true;
-            recognition.maxAlternatives = 1;
-
-            recognition.onstart = () => {
-                isListening = true;
-                document.getElementById('micTriggerBtn').classList.add('dany-listening');
-                document.getElementById('waveContainer').classList.remove('hidden');
-                document.getElementById('micStatusLabel').textContent =
-                    currentLang === 'si-LK' ? 'Dany සවන් දෙමින්...' :
-                    currentLang === 'ta-IN' ? 'Dany கேட்கிறது...' : 'Dany is listening...';
-            };
-
-            recognition.onresult = (event) => {
-                let transcript = '';
-                for (let i = event.resultIndex; i < event.results.length; i += 1) {
-                    transcript += event.results[i][0].transcript;
-                }
-                document.getElementById('danyTranscript').textContent = `"${transcript}"`;
-
-                if (event.results[event.results.length - 1].isFinal) {
-                    askDanyGemini(transcript);
-                }
-            };
-
-            recognition.onerror = () => {
-                document.getElementById('danyTranscript').textContent = 'Could not hear clearly. Tap mic & try again.';
-                stopListening();
-            };
-
-            recognition.onend = () => stopListening();
-            recognition.start();
-        }
-
-        function stopListening() {
-            isListening = false;
-            if (recognition) {
-                try { recognition.stop(); } catch (_) {}
-            }
-            document.getElementById('micTriggerBtn').classList.remove('dany-listening');
-            document.getElementById('waveContainer').classList.add('hidden');
-            document.getElementById('micStatusLabel').textContent = 'Tap to speak to Dany';
-        }
-
-        function handleManualQuery() {
-            const val = document.getElementById('manualQueryInput').value.trim();
-            if (!val) return;
-            document.getElementById('danyTranscript').textContent = `"${val}"`;
-            askDanyGemini(val);
-        }
-
+        // Main AI Call (Dynamic RAG + Multilingual)
         async function askDanyGemini(rawText) {
             const cleaned = rawText
                 .replace(/\b(hey dany|hi dany|dany|danny|හේයි ඩැනී|ඩැනී|ஹே டேனி|டேனி)\b/gi, '')
@@ -644,6 +305,8 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
             answerSub.textContent = '';
 
             try {
+                const dynamicKB = getLatestKnowledgeBase();
+
                 const res = await fetch('/.netlify/functions/dany', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -651,9 +314,10 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
                         message: cleaned,
                         lang: currentLang,
                         history: danyHistory,
-                        knowledgeBase: DANY_KNOWLEDGE_BASE,
+                        knowledgeBase: dynamicKB,
                     }),
                 });
+
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Request failed');
 
@@ -661,177 +325,94 @@ Vehicle Valuations (update with live circular rates): ${JSON.stringify(VEHICLE_D
                     { role: 'user', parts: [{ text: cleaned }] },
                     { role: 'model', parts: [{ text: data.reply }] }
                 );
+                if (danyHistory.length > 10) danyHistory.splice(0, 2);
 
                 badge.textContent = 'Dany AI';
                 answerText.textContent = data.reply;
                 lastSpokenText = data.reply;
                 speakLastAnswer();
-            } catch (_) {
+            } catch (err) {
                 badge.textContent = 'Offline Fallback';
                 processDanyQuery(cleaned);
             }
         }
 
-        function processDanyQuery(rawText) {
-            const cleanText = rawText.toLowerCase().trim();
-            const badge = document.getElementById('danyBadge');
+        // Offline Fallback if Netlify Function is unreachable
+        function processDanyQuery(query) {
+            const q = query.toLowerCase();
             const answerText = document.getElementById('danyAnswerText');
-            const answerSub = document.getElementById('danyAnswerSub');
-            const actionRow = document.getElementById('danyActionRow');
-            actionRow.innerHTML = '';
-
-            if (/support|call|phone|contact|number|help|උදව්|දුරකථන|අංකය|සපෝට්|உதவி|தொலைபேசி|எண்/.test(cleanText)) {
-                badge.textContent = 'Support';
-                lastSpokenText = 'සහාය සඳහා 076 252 5491 අංකයට අමතන්න.';
-                answerText.textContent = 'Call For Support: 0762525491';
-                answerSub.textContent = lastSpokenText;
-                actionRow.innerHTML = '<a href="tel:0762525491" class="bg-[#005030] text-white text-xs font-bold px-3 py-1.5 rounded-lg">📞 Call Now</a>';
-                speakLastAnswer();
-                return;
+            if (q.includes('support') || q.includes('number') || q.includes('phone')) {
+                answerText.textContent = 'Support Hotline: 0762525491';
+            } else if (q.includes('fd')) {
+                answerText.textContent = 'FD Calculator: https://deluxe-zabaione-3295f2.netlify.app/';
+            } else if (q.includes('fuel')) {
+                answerText.textContent = 'MO Fuel Calculator: https://sensational-gumption-b755bc.netlify.app';
+            } else {
+                answerText.textContent = 'AI connection failed. Please check Netlify function logs or open the Product Guidelines portal.';
             }
-
-            if (/whatsapp|share|copy|all links|ලින්ක්|වට්ස්ඇප්|ஷேர்|வாட்ஸ்அப்|லிங்க்/.test(cleanText)) {
-                copyAllLinks();
-                badge.textContent = 'Share';
-                lastSpokenText = 'සියලුම ලින්ක් 5 වට්ස්ඇප් සඳහා කොපි කරන ලදී.';
-                answerText.textContent = lastSpokenText;
-                answerSub.textContent = 'Paste directly into WhatsApp.';
-                speakLastAnswer();
-                return;
-            }
-
-            const matchedTool = TOOLS_KB.find((t) => t.keywords.test(cleanText));
-            if (matchedTool) {
-                badge.textContent = matchedTool.name;
-                lastSpokenText = matchedTool.replies[currentLang] || matchedTool.replies['en-LK'];
-                answerText.textContent = matchedTool.name;
-                answerSub.textContent = lastSpokenText;
-                actionRow.innerHTML = `
-                    <button type="button" onclick="closeDany(); openPreviewModal('${matchedTool.name}', '${matchedTool.url}', '${matchedTool.color}')" class="text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer" style="background:${matchedTool.color}">View Inside App</button>
-                    <a href="${matchedTool.url}" target="_blank" rel="noopener noreferrer" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg">Open Full Screen</a>
-                `;
-                speakLastAnswer();
-                return;
-            }
-
-            badge.textContent = 'Dany';
-            lastSpokenText = 'සමාවෙන්න, මට එය පැහැදිලි වුණේ නැහැ. කරුණාකර FD calculator, Fuel calculator, Product Guidelines හෝ Support number ගැන අසන්න.';
-            answerText.textContent = lastSpokenText;
-            speakLastAnswer();
+            lastSpokenText = answerText.textContent;
         }
 
+        // Voice Output (Text-to-Speech)
         function speakLastAnswer() {
-            if (!lastSpokenText || !window.speechSynthesis) return;
+            if (!('speechSynthesis' in window) || !lastSpokenText) return;
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(lastSpokenText);
-            utter.lang = currentLang;
-            utter.rate = 0.96;
-            window.speechSynthesis.speak(utter);
+            const utterance = new SpeechSynthesisUtterance(lastSpokenText);
+            utterance.lang = currentLang;
+            utterance.rate = 0.98;
+            window.speechSynthesis.speak(utterance);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            updateDateTimeAndGreeting();
-            const previewModal = document.getElementById('previewModal');
-            if (previewModal) {
-                previewModal.addEventListener('click', (e) => {
-                    if (e.target.id === 'previewModal') closePreviewModal();
-                });
-            }
-        });
+        // Voice Input (Speech-to-Text — works in Chrome / Edge / Mobile)
+        function toggleVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const status = document.getElementById('danyMicStatus');
 
-        function updateDateTimeAndGreeting() {
-            const now = new Date();
-            const hour = now.getHours();
-            let greeting = 'Good Morning, Marketing Officer';
-            if (hour >= 12 && hour < 17) greeting = 'Good Afternoon, Marketing Officer';
-            else if (hour >= 17) greeting = 'Good Evening, Marketing Officer';
-            document.getElementById('liveGreeting').textContent = greeting;
-
-            const dateEl = document.getElementById('liveDateDisplay');
-            if (dateEl) {
-                dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            }
-        }
-
-        function openPreviewModal(title, url, accentColor) {
-            const modal = document.getElementById('previewModal');
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalHeaderBar').style.backgroundColor = accentColor || '#005030';
-            document.getElementById('modalExternalLink').href = url;
-            document.getElementById('iframeLoader').classList.remove('hidden');
-            document.getElementById('previewIframe').classList.add('hidden');
-            document.getElementById('previewIframe').src = url;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function onIframeLoad() {
-            const iframe = document.getElementById('previewIframe');
-            if (iframe.src && iframe.src !== window.location.href) {
-                document.getElementById('iframeLoader').classList.add('hidden');
-                iframe.classList.remove('hidden');
-            }
-        }
-
-        function closePreviewModal() {
-            document.getElementById('previewModal').classList.add('hidden');
-            document.getElementById('previewIframe').src = '';
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closePreviewModal();
-                closeDany();
-            }
-        });
-
-        function copyTextToClipboard(text, successMsg) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            if (!SpeechRecognition) {
+                status.textContent = 'Voice input not supported in this browser. Use Chrome/Edge or the text box above.';
                 return;
             }
-            fallbackCopy(text, successMsg);
-        }
 
-        function fallbackCopy(text, successMsg) {
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-9999px';
-            textArea.style.top = '0';
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg);
-            } catch (_) {
-                showToast('Unable to copy automatically.');
+            if (isListening) {
+                stopVoiceInput();
+                return;
             }
-            document.body.removeChild(textArea);
+
+            recognition = new SpeechRecognition();
+            recognition.lang = currentLang;
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('danyMicBtn').classList.add('pulse-ring', 'bg-red-600');
+                status.textContent = 'Listening... Speak now';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                status.textContent = `Heard: "${transcript}"`;
+                askDanyGemini(transcript);
+            };
+
+            recognition.onerror = () => {
+                status.textContent = 'Could not hear clearly. Tap to try again.';
+                stopVoiceInput();
+            };
+
+            recognition.onend = () => {
+                stopVoiceInput();
+            };
+
+            recognition.start();
         }
 
-        function copyDashboardUrl() {
-            copyTextToClipboard(window.location.href, 'Dashboard link copied! Ready to share.');
-        }
-
-        function copyAllLinks() {
-            const formattedMessage = `*Marketing Officers Calculators & Guidelines*\n\n1️⃣ *Installment Calculator*\nhttps://frabjous-kashata-5525a1.netlify.app\n\n2️⃣ *TW Lease Calculator*\nhttps://animated-cendol-d574b5.netlify.app\n\n3️⃣ *FD Calculator*\nhttps://deluxe-zabaione-3295f2.netlify.app/\n\n4️⃣ *MO Fuel Calculator*\nhttps://sensational-gumption-b755bc.netlify.app\n\n5️⃣ *Product Guidelines*\nhttps://lucent-lokum-763197.netlify.app/`;
-            copyTextToClipboard(formattedMessage, 'All 5 links copied!');
-        }
-
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMessage').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+        function stopVoiceInput() {
+            isListening = false;
+            const btn = document.getElementById('danyMicBtn');
+            if (btn) btn.classList.remove('pulse-ring', 'bg-red-600');
+            if (recognition) {
+                try { recognition.stop(); } catch (_) {}
+            }
         }
     </script>
 </body>
